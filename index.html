@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TastyBox — Delivery Online</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="logo">
+    <span class="logo-dot"></span>TastyBox
+  </div>
+  <div class="header-center">
+    <span>📍 Entregar em</span>&nbsp;<b>Brasília, DF</b>
+    <span style="color:#666;margin-left:4px">▾</span>
+  </div>
+  <div class="header-right">
+    <button class="fav-btn" title="Favoritos">❤️</button>
+    <button class="cart-trigger" onclick="openCart()">
+      🛒 Carrinho
+      <span class="badge" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid">
+    <div>
+      <div class="hero-tag">⚡ Tempo médio de entrega: 25 min</div>
+      <h1>Comida <em>incrível</em><br>até a sua porta</h1>
+      <p class="hero-sub">Os melhores restaurantes e pratos artesanais da cidade, entregues com cuidado e velocidade.</p>
+      <div class="hero-search">
+        <input type="text" id="searchInput" placeholder="Buscar pratos, categorias, ingredientes..." oninput="applyFilters()">
+        <button onclick="applyFilters()">🔍 Buscar</button>
+      </div>
+      <div class="hero-pills">
+        <span class="hero-pill" onclick="quickSearch('pizza')">🍕 Pizza</span>
+        <span class="hero-pill" onclick="quickSearch('burguer')">🍔 Burger</span>
+        <span class="hero-pill" onclick="quickSearch('sushi')">🍣 Sushi</span>
+        <span class="hero-pill" onclick="quickSearch('massa')">🍝 Massas</span>
+        <span class="hero-pill" onclick="quickSearch('sobremesa')">🍰 Sobremesas</span>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><span class="hero-stat-val">500+</span><span class="hero-stat-lbl">Pratos</span></div>
+        <div class="hero-stat"><span class="hero-stat-val">25 min</span><span class="hero-stat-lbl">Tempo médio</span></div>
+        <div class="hero-stat"><span class="hero-stat-val">4.9★</span><span class="hero-stat-lbl">Avaliação</span></div>
+        <div class="hero-stat"><span class="hero-stat-val">Grátis</span><span class="hero-stat-lbl">Acima R$50</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="float-badge">🔥 Mais pedido hoje!</div>
+      <div class="hero-card-float">
+        <div class="hcf-img">
+          <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&q=80" alt="Pizza" loading="lazy">
+        </div>
+        <div class="hcf-name">Pizza Margherita Premium</div>
+        <div class="hcf-sub">Molho de tomate, mussarela de búfala, manjericão</div>
+        <div class="hcf-row">
+          <span class="hcf-price">R$ 42,90</span>
+          <button class="hcf-add" onclick="addToCart(1)">+ Adicionar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE WRAP -->
+<div class="page-wrap">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-card">
+      <div class="sidebar-ttl">Categorias</div>
+      <button class="cat-item active" onclick="filterCat('todos',this)"><span class="cat-emoji">🍽️</span>Todos<span class="cat-count">24</span></button>
+      <button class="cat-item" onclick="filterCat('pizza',this)"><span class="cat-emoji">🍕</span>Pizzas<span class="cat-count">4</span></button>
+      <button class="cat-item" onclick="filterCat('burguer',this)"><span class="cat-emoji">🍔</span>Burgers<span class="cat-count">4</span></button>
+      <button class="cat-item" onclick="filterCat('sushi',this)"><span class="cat-emoji">🍣</span>Sushi<span class="cat-count">4</span></button>
+      <button class="cat-item" onclick="filterCat('massa',this)"><span class="cat-emoji">🍝</span>Massas<span class="cat-count">4</span></button>
+      <button class="cat-item" onclick="filterCat('salada',this)"><span class="cat-emoji">🥗</span>Saladas<span class="cat-count">2</span></button>
+      <button class="cat-item" onclick="filterCat('sobremesa',this)"><span class="cat-emoji">🍰</span>Sobremesas<span class="cat-count">3</span></button>
+      <button class="cat-item" onclick="filterCat('bebida',this)"><span class="cat-emoji">🥤</span>Bebidas<span class="cat-count">3</span></button>
+    </div>
+
+    <div class="sidebar-card">
+      <div class="sidebar-ttl">Filtrar por</div>
+      <div style="margin-bottom:.8rem">
+        <div style="font-size:.8rem;color:var(--muted);font-weight:700;margin-bottom:6px">Avaliação mínima</div>
+        <select class="sort-select" style="width:100%" onchange="applyFilters()">
+          <option value="0">Todas</option>
+          <option value="4.5">⭐ 4.5+</option>
+          <option value="4.7">⭐ 4.7+</option>
+          <option value="4.9">⭐ 4.9+</option>
+        </select>
+      </div>
+      <div>
+        <div style="font-size:.8rem;color:var(--muted);font-weight:700;margin-bottom:6px">Preço máximo</div>
+        <select class="sort-select" style="width:100%" onchange="applyFilters()">
+          <option value="999">Todos</option>
+          <option value="20">Até R$ 20</option>
+          <option value="40">Até R$ 40</option>
+          <option value="60">Até R$ 60</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="promo-sidebar">
+      <div class="code-chip">TASTY10</div>
+      <h4>10% de desconto</h4>
+      <p>Use o cupom e ganhe desconto no seu próximo pedido</p>
+      <button class="use-code" onclick="applyCoupon()">Usar agora</button>
+    </div>
+  </aside>
+
+  <!-- PRODUCTS -->
+  <main class="products-area">
+    <!-- BANNERS -->
+    <div class="banner-row">
+      <div class="banner b1">
+        <div class="banner-img">🍕</div>
+        <div class="banner-content">
+          <div class="banner-tag">🔥 Promoção do dia</div>
+          <h3>Pizza com 30% OFF</h3>
+          <span class="banner-disc">Válido até meia-noite</span>
+        </div>
+      </div>
+      <div class="banner b2">
+        <div class="banner-img">🍣</div>
+        <div class="banner-content">
+          <div class="banner-tag">✨ Novo no cardápio</div>
+          <h3>Sushi Premium</h3>
+          <span class="banner-disc">Ingredientes frescos</span>
+        </div>
+      </div>
+      <div class="banner b3">
+        <div class="banner-img">🎁</div>
+        <div class="banner-content">
+          <div class="banner-tag">🎉 Frete grátis</div>
+          <h3>Acima de R$ 50</h3>
+          <span class="banner-disc">Para toda Brasília</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SORT BAR -->
+    <div class="sort-bar">
+      <h2 id="sectionTitle">Mais Pedidos</h2>
+      <div class="sort-right">
+        <select class="sort-select" onchange="applySort(this.value)">
+          <option value="default">Relevância</option>
+          <option value="price-asc">Menor preço</option>
+          <option value="price-desc">Maior preço</option>
+          <option value="rating">Melhor avaliação</option>
+          <option value="time">Menor tempo</option>
+        </select>
+        <div class="view-toggle">
+          <button class="view-btn active" id="gridViewBtn" onclick="setView('grid')" title="Grade">⊞</button>
+          <button class="view-btn" id="listViewBtn" onclick="setView('list')" title="Lista">☰</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+  </main>
+</div>
+
+<!-- CART PANEL -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-head">
+    <div>
+      <h3>🛒 Seu Pedido</h3>
+      <div class="cart-head-meta" id="cartMeta">Carrinho vazio</div>
+    </div>
+    <button class="close-x" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-scroll" id="cartItems"></div>
+  <div class="cart-foot" id="cartFoot" style="display:none">
+    <div class="del-bar" id="delBar">
+      <span id="delMsg">🚚 Frete grátis acima de R$50</span>
+      <div class="del-bar-track"><div class="del-bar-fill" id="delFill" style="width:0%"></div></div>
+    </div>
+    <div class="totals-table">
+      <div class="tot-row"><span>Subtotal</span><span id="totSub">R$ 0,00</span></div>
+      <div class="tot-row"><span>Entrega</span><span id="totDel">R$ 5,90</span></div>
+      <div class="tot-row"><span>Desconto</span><span id="totDisc" style="color:var(--green)">-R$ 0,00</span></div>
+      <div class="tot-row final"><span>Total</span><span id="totFinal">R$ 0,00</span></div>
+    </div>
+    <button class="checkout-cta" onclick="openCheckout()">Finalizar Pedido →</button>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-wrap" id="checkoutWrap">
+  <div class="modal-box">
+    <div class="modal-head" id="modalHead">
+      <h3 id="modalTitle">Finalizar Pedido</h3>
+      <button class="close-x" onclick="closeCheckout()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✓ Item adicionado!</div>
+
+<script>
+const IMGS = {
+  pizza_marg:'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&q=80',
+  pizza_pepp:'https://images.unsplash.com/photo-1628840042765-356cda07504e?w=400&q=80',
+  pizza_4q:'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400&q=80',
+  pizza_frango:'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&q=80',
+  burger_smash:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80',
+  burger_double:'https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=400&q=80',
+  burger_veggie:'https://images.unsplash.com/photo-1520072959219-c595dc870360?w=400&q=80',
+  burger_mush:'https://images.unsplash.com/photo-1586816001966-79b736744398?w=400&q=80',
+  sushi_comb:'https://alloydeliveryimages.s3.sa-east-1.amazonaws.com/item_images/7172/66d23d782597a65rom.webp',
+  sushi_temaki:'https://images.unsplash.com/photo-1559410545-0bdcd187e0a6?w=400&q=80',
+  sushi_uramaki:'https://felizcompra.me/wp-content/uploads/2022/08/1829741014.jpg',
+  sushi_hot:'https://images.unsplash.com/photo-1611143669185-af224c5e3252?w=400&q=80',
+  carbonara:'https://images.unsplash.com/photo-1612874742237-6526221588e3?w=400&q=80',
+  alfredo:'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=400&q=80',
+  lasanha:'https://images.unsplash.com/photo-1574894709920-11b28e7367e3?w=400&q=80',
+  pesto:'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=400&q=80',
+  caesar:'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&q=80',
+  bowl:'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400&q=80',
+  tiramisu:'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=400&q=80',
+  brownie:'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=400&q=80',
+  cheesecake:'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=400&q=80',
+  suco:'https://images.unsplash.com/photo-1613478223719-2ab802602423?w=400&q=80',
+  refri:'https://images.unsplash.com/photo-1581636625402-29b2a704ef13?w=400&q=80',
+  agua:'https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=400&q=80',
+};
+
+const products = [
+  {id:1,name:'Pizza Margherita Premium',desc:'Molho de tomate San Marzano, mussarela de búfala, manjericão fresco, azeite trufado',price:42.9,old:59.9,cat:'pizza',img:'pizza_marg',time:'25-35',rating:4.8,reviews:234,badge:'30% OFF',btype:'badge-off',tags:['Clássica','Vegetariana']},
+  {id:2,name:'Pizza Pepperoni Artesanal',desc:'Pepperoni importado, mussarela fior di latte, orégano premium, borda recheada',price:48.9,old:null,cat:'pizza',img:'pizza_pepp',time:'25-35',rating:4.9,reviews:189,badge:'🔥 Top',btype:'badge-fire',tags:['Mais pedida','Picante']},
+  {id:3,name:'Pizza Quatro Queijos',desc:'Mussarela, gorgonzola DOP, parmesão 36 meses, provolone defumado',price:52.9,old:null,cat:'pizza',img:'pizza_4q',time:'30-40',rating:4.7,reviews:156,badge:'',btype:'',tags:['Cremosa','Premium']},
+  {id:4,name:'Pizza Frango com Catupiry',desc:'Frango desfiado temperado, catupiry original, milho, azeitona',price:46.9,old:null,cat:'pizza',img:'pizza_frango',time:'25-35',rating:4.7,reviews:178,badge:'',btype:'',tags:['Brasileira','Cremosa']},
+  {id:5,name:'Smash Burger Classic',desc:'Blend wagyu 180g smashado, cheddar americano fundido, alface americana, tomate',price:35.9,old:null,cat:'burguer',img:'burger_smash',time:'20-30',rating:4.9,reviews:87,badge:'Novo',btype:'badge-new',tags:['Wagyu','Artesanal']},
+  {id:6,name:'Double Bacon Burger',desc:'Duplo blend 300g, bacon caipira crocante, cheddar duplo, maionese da casa',price:44.9,old:null,cat:'burguer',img:'burger_double',time:'20-30',rating:4.8,reviews:201,badge:'🔥 Top',btype:'badge-fire',tags:['Duplo','Bacon']},
+  {id:7,name:'Veggie Burger Gourmet',desc:'Blend de grão-de-bico e shitake, queijo brie, rúcula fresca, geleia de pimenta',price:32.9,old:null,cat:'burguer',img:'burger_veggie',time:'20-25',rating:4.6,reviews:93,badge:'',btype:'',tags:['Vegetariano','Saudável']},
+  {id:8,name:'Mushroom Swiss Burger',desc:'Blend 220g, cogumelos Paris salteados na manteiga, queijo suíço, cebola caramelizada',price:39.9,old:null,cat:'burguer',img:'burger_mush',time:'20-30',rating:4.7,reviews:122,badge:'',btype:'',tags:['Cogumelos','Premium']},
+  {id:9,name:'Combinado Sushi 30 peças',desc:'Mix seleto de niguiris, uramakis, temakis e hossomakis com peixe fresco do dia',price:89.9,old:110.0,cat:'sushi',img:'sushi_comb',time:'35-45',rating:4.9,reviews:312,badge:'Destaque',btype:'badge-fire',tags:['Combinado','Fresco']},
+  {id:10,name:'Temaki Salmão Premium',desc:'Salmão norueguês fresco, cream cheese artesanal, cebolinha, gergelim negro',price:28.9,old:null,cat:'sushi',img:'sushi_temaki',time:'25-35',rating:4.8,reviews:167,badge:'',btype:'',tags:['Salmão','Fresco']},
+  {id:11,name:'Uramaki Premium 8 peças',desc:'Camarão empanado, abacate, pepino, cobertura de maionese de wasabi',price:34.9,old:null,cat:'sushi',img:'sushi_uramaki',time:'30-40',rating:4.7,reviews:54,badge:'Novo',btype:'badge-new',tags:['Camarão','Cremoso']},
+  {id:12,name:'Hot Roll Camarão',desc:'8 peças de camarão empanado, cream cheese, alga nori, molho especial da casa',price:32.9,old:null,cat:'sushi',img:'sushi_hot',time:'30-40',rating:4.8,reviews:189,badge:'',btype:'',tags:['Camarão','Quente']},
+  {id:13,name:'Spaghetti Carbonara',desc:'Pancetta italiana, ovo caipira, parmesão 36 meses, pimenta-do-reino recém moída',price:39.9,old:null,cat:'massa',img:'carbonara',time:'25-35',rating:4.8,reviews:198,badge:'🔥 Top',btype:'badge-fire',tags:['Italiana','Cremosa']},
+  {id:14,name:'Fettuccine Alfredo',desc:'Creme de parmesão envelhecido, manteiga trufada, salsinha fresca picada',price:36.9,old:null,cat:'massa',img:'alfredo',time:'25-30',rating:4.6,reviews:134,badge:'',btype:'',tags:['Clássica','Cremosa']},
+  {id:15,name:'Lasanha Bolonhesa Clássica',desc:'Carne bovina moída premium, molho bechamel caseiro, 3 camadas, gratinada',price:44.9,old:54.9,cat:'massa',img:'lasanha',time:'35-45',rating:4.9,reviews:276,badge:'18% OFF',btype:'badge-off',tags:['Assada','Tradicional']},
+  {id:16,name:'Penne ao Pesto Genovês',desc:'Pesto de manjericão fresco, parmesão, tomate cereja, pinoli tostado',price:33.9,old:null,cat:'massa',img:'pesto',time:'20-30',rating:4.6,reviews:98,badge:'',btype:'',tags:['Vegetariana','Fresca']},
+  {id:17,name:'Salada Caesar Clássica',desc:'Frango grelhado temperado, croutons artesanais, parmesão lascado, molho caesar original',price:29.9,old:null,cat:'salada',img:'caesar',time:'15-20',rating:4.5,reviews:89,badge:'',btype:'',tags:['Frango','Clássica']},
+  {id:18,name:'Bowl Mediterrâneo',desc:'Quinoa, grão-de-bico crocante, falafel caseiro, legumes grelhados, tahine',price:34.9,old:null,cat:'salada',img:'bowl',time:'15-25',rating:4.7,reviews:112,badge:'Saudável',btype:'badge-new',tags:['Vegano','Proteico']},
+  {id:19,name:'Tiramisu Artesanal',desc:'Mascarpone italiano, café espresso, biscoito savoiardi, cacau em pó premium',price:22.9,old:null,cat:'sobremesa',img:'tiramisu',time:'10-15',rating:4.9,reviews:203,badge:'🔥 Top',btype:'badge-fire',tags:['Italiano','Café']},
+  {id:20,name:'Brownie com Sorvete',desc:'Brownie de chocolate 70% cacau, sorvete de baunilha artesanal, calda quente',price:19.9,old:null,cat:'sobremesa',img:'brownie',time:'10-15',rating:4.8,reviews:318,badge:'Favorito',btype:'badge-fire',tags:['Chocolate','Quente']},
+  {id:21,name:'Cheesecake de Frutas Vermelhas',desc:'Base amanteigada crocante, creme de cream cheese e baunilha, coulis de frutas vermelhas',price:21.9,old:null,cat:'sobremesa',img:'cheesecake',time:'10-15',rating:4.7,reviews:145,badge:'',btype:'',tags:['Frutas','Gelado']},
+  {id:22,name:'Suco Natural 500ml',desc:'Seleção: laranja, morango, manga ou maracujá — feito na hora com frutas frescas',price:12.9,old:null,cat:'bebida',img:'suco',time:'5-10',rating:4.6,reviews:67,badge:'',btype:'',tags:['Natural','Fresco']},
+  {id:23,name:'Refrigerante Lata 350ml',desc:'Coca-Cola, Guaraná Antarctica, Pepsi ou Sprite — bem gelados',price:6.9,old:null,cat:'bebida',img:'refri',time:'5-10',rating:4.5,reviews:44,badge:'',btype:'',tags:['Gelado']},
+  {id:24,name:'Água com Gás 350ml',desc:'Água mineral gaseificada importada, refrescante e natural',price:5.9,old:null,cat:'bebida',img:'agua',time:'5-10',rating:4.4,reviews:28,badge:'',btype:'',tags:['Natural']},
+];
+
+let cart=[], curCat='todos', curView='grid', favs=new Set(), couponApplied=false;
+let sortedProducts=[...products];
+
+function renderProducts(list){
+  const grid=document.getElementById('productGrid');
+  grid.className='product-grid'+(curView==='list'?' list-view':'');
+  if(!list.length){grid.innerHTML='<div style="text-align:center;padding:3rem;color:var(--muted);grid-column:1/-1"><div style="font-size:3rem;margin-bottom:1rem">🔍</div><p>Nenhum item encontrado</p></div>';return}
+  grid.innerHTML=list.map(p=>`
+    <div class="product-card${curView==='list'?' list-view':''}" onclick="addToCart(${p.id})">
+      <div class="prod-img">
+        <img src="${IMGS[p.img]}" alt="${p.name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="prod-img-placeholder" style="display:none">${getCatEmoji(p.cat)}</div>
+        ${p.badge?`<div class="prod-badge ${p.btype}">${p.badge}</div>`:''}
+        <button class="prod-fav${favs.has(p.id)?' liked':''}" onclick="event.stopPropagation();toggleFav(${p.id},this)" title="Favoritar">
+          ${favs.has(p.id)?'❤️':'🤍'}
+        </button>
+        <div class="prod-time-badge">⏱ ${p.time} min</div>
+      </div>
+      <div class="prod-info">
+        <div class="prod-top">
+          <div class="prod-name">${p.name}</div>
+        </div>
+        <div class="prod-desc">${p.desc}</div>
+        <div class="prod-tags">${p.tags.map(t=>`<span class="prod-tag">${t}</span>`).join('')}</div>
+        <div class="prod-bottom">
+          <div class="prod-price-block">
+            ${p.old?`<div class="prod-old-price">R$ ${p.old.toFixed(2).replace('.',',')}</div>`:''}
+            <div class="prod-price">R$ ${p.price.toFixed(2).replace('.',',')}</div>
+            <div class="prod-rating"><span class="s">★</span> ${p.rating} <span style="opacity:.6">(${p.reviews})</span></div>
+          </div>
+          <button class="add-to-cart" onclick="event.stopPropagation();addToCart(${p.id})" title="Adicionar ao carrinho">+</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function getCatEmoji(cat){return{pizza:'🍕',burguer:'🍔',sushi:'🍣',massa:'🍝',salada:'🥗',sobremesa:'🍰',bebida:'🥤'}[cat]||'🍽️'}
+
+function filterCat(cat,el){
+  curCat=cat;
+  document.querySelectorAll('.cat-item').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  const labels={todos:'Mais Pedidos',pizza:'Pizzas',burguer:'Burgers',sushi:'Sushi',massa:'Massas',salada:'Saladas',sobremesa:'Sobremesas',bebida:'Bebidas'};
+  document.getElementById('sectionTitle').textContent=labels[cat]||'Cardápio';
+  applyFilters();
+}
+
+function quickSearch(cat){
+  document.getElementById('searchInput').value='';
+  const btn=document.querySelector(`.cat-item[onclick*="'${cat}'"]`);
+  if(btn) filterCat(cat,btn);
+}
+
+function applyFilters(){
+  const q=document.getElementById('searchInput').value.toLowerCase();
+  let list=products;
+  if(curCat!=='todos') list=list.filter(p=>p.cat===curCat);
+  if(q) list=list.filter(p=>p.name.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q)||p.tags.join(' ').toLowerCase().includes(q));
+  sortedProducts=list;
+  renderProducts(list);
+}
+
+function applySort(val){
+  let list=[...sortedProducts];
+  if(val==='price-asc') list.sort((a,b)=>a.price-b.price);
+  else if(val==='price-desc') list.sort((a,b)=>b.price-a.price);
+  else if(val==='rating') list.sort((a,b)=>b.rating-a.rating);
+  else if(val==='time') list.sort((a,b)=>parseInt(a.time)-parseInt(b.time));
+  renderProducts(list);
+}
+
+function setView(v){
+  curView=v;
+  document.getElementById('gridViewBtn').classList.toggle('active',v==='grid');
+  document.getElementById('listViewBtn').classList.toggle('active',v==='list');
+  renderProducts(sortedProducts.length?sortedProducts:products);
+}
+
+function toggleFav(id,btn){
+  if(favs.has(id)){favs.delete(id);btn.textContent='🤍';btn.classList.remove('liked')}
+  else{favs.add(id);btn.textContent='❤️';btn.classList.add('liked');showToast('❤️ Adicionado aos favoritos!')}
+}
+
+function addToCart(id){
+  const p=products.find(x=>x.id===id);
+  const ex=cart.find(x=>x.id===id);
+  if(ex) ex.qty++;
+  else cart.push({...p,qty:1});
+  updateCart();
+  showToast('✓ '+p.name+' adicionado!');
+}
+function removeFromCart(id){cart=cart.filter(x=>x.id!==id);updateCart()}
+function changeQty(id,d){
+  const item=cart.find(x=>x.id===id);
+  if(!item) return;
+  item.qty+=d;
+  if(item.qty<=0) removeFromCart(id);
+  else updateCart();
+}
+
+function updateCart(){
+  const count=cart.reduce((s,i)=>s+i.qty,0);
+  document.getElementById('cartCount').textContent=count;
+  const sub=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  const del=sub>=50?0:5.9;
+  const disc=(couponApplied&&sub>0)?sub*0.1:0;
+  const total=sub+del-disc;
+  document.getElementById('totSub').textContent='R$ '+sub.toFixed(2).replace('.',',');
+  document.getElementById('totDel').textContent=del===0?'<span class="free-del">Grátis 🎉</span>':'R$ '+del.toFixed(2).replace('.',',');
+  document.getElementById('totDisc').textContent='-R$ '+disc.toFixed(2).replace('.',',');
+  document.getElementById('totFinal').textContent='R$ '+total.toFixed(2).replace('.',',');
+  const pct=Math.min((sub/50)*100,100);
+  document.getElementById('delFill').style.width=pct+'%';
+  const delMsg=sub>=50?'🎉 Frete grátis ativado!':'🚚 Falta R$ '+(50-sub).toFixed(2).replace('.',',')+ ' para frete grátis';
+  document.getElementById('delMsg').textContent=delMsg;
+  document.getElementById('cartMeta').textContent=count>0?count+' item'+(count>1?'s':'')+' · R$ '+total.toFixed(2).replace('.',','):'Carrinho vazio';
+  document.getElementById('cartFoot').style.display=cart.length?'block':'none';
+  const el=document.getElementById('cartItems');
+  if(!cart.length){el.innerHTML='<div class="cart-empty-state"><div class="e-icon">🛒</div><p>Seu carrinho está vazio.<br>Adicione itens deliciosos!</p></div>';return}
+  el.innerHTML=`
+    <div class="coupon-row">
+      <input class="coupon-input" type="text" id="couponInput" placeholder="Código do cupom (ex: TASTY10)" value="${couponApplied?'TASTY10':''}">
+      <button class="coupon-btn" onclick="applyCoupon()">${couponApplied?'✓ Aplicado':'Aplicar'}</button>
+    </div>
+  `+cart.map(i=>`
+    <div class="cart-item">
+      <div class="ci-img">
+        <img src="${IMGS[i.img]}" alt="${i.name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="ci-img-ph" style="display:none">${getCatEmoji(i.cat)}</div>
+      </div>
+      <div class="ci-info">
+        <div class="ci-name">${i.name}</div>
+        <div class="ci-price">R$ ${(i.price*i.qty).toFixed(2).replace('.',',')}</div>
+        <div class="ci-controls">
+          <button class="qty-b" onclick="changeQty(${i.id},-1)">−</button>
+          <span class="qty-n">${i.qty}</span>
+          <button class="qty-b" onclick="changeQty(${i.id},1)">+</button>
+        </div>
+      </div>
+      <button class="ci-del" onclick="removeFromCart(${i.id})" title="Remover">🗑️</button>
+    </div>
+  `).join('');
+}
+
+function applyCoupon(){
+  const val=document.getElementById('couponInput')?.value||'TASTY10';
+  if(val.toUpperCase()==='TASTY10'){couponApplied=true;updateCart();showToast('🎉 Cupom TASTY10 aplicado! 10% de desconto')}
+  else showToast('❌ Cupom inválido');
+}
+
+function openCart(){document.getElementById('cartPanel').classList.add('open');document.getElementById('cartOverlay').classList.add('on')}
+function closeCart(){document.getElementById('cartPanel').classList.remove('open');document.getElementById('cartOverlay').classList.remove('on')}
+
+let cStep=1;
+function openCheckout(){
+  if(!cart.length) return;
+  closeCart();
+  cStep=1;
+  document.getElementById('checkoutWrap').classList.add('show');
+  renderStep();
+}
+function closeCheckout(){document.getElementById('checkoutWrap').classList.remove('show')}
+
+function getStepperHTML(){
+  const steps=['Entrega','Pagamento','Confirmação'];
+  return '<div class="stepper">'+steps.map((s,i)=>`
+    <div class="step-item ${i+1<cStep?'done':''} ${i+1===cStep?'curr':''}">
+      <div class="step-num">${i+1<cStep?'✓':i+1}</div>
+      <div class="step-lbl">${s}</div>
+    </div>
+  `).join('')+'</div>';
+}
+
+function getSummaryHTML(){
+  const sub=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  const del=sub>=50?0:5.9;
+  const disc=couponApplied?sub*0.1:0;
+  const total=sub+del-disc;
+  return `<div class="order-mini">
+    <h4>📋 Resumo</h4>
+    ${cart.map(i=>`<div class="om-item">
+      <div class="om-img"><img src="${IMGS[i.img]}" alt="${i.name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="om-img-ph" style="display:none">${getCatEmoji(i.cat)}</div></div>
+      <div class="om-name">${i.name}<div class="om-qty">${i.qty}x</div></div>
+      <div class="om-price">R$ ${(i.price*i.qty).toFixed(2).replace('.',',')}</div>
+    </div>`).join('')}
+    <div class="om-tots">
+      <div class="om-tot-row"><span>Subtotal</span><span>R$ ${sub.toFixed(2).replace('.',',')}</span></div>
+      <div class="om-tot-row"><span>Entrega</span><span>${del===0?'Grátis 🎉':'R$ '+del.toFixed(2).replace('.',',')}</span></div>
+      ${disc>0?`<div class="om-tot-row" style="color:var(--green)"><span>Desconto cupom</span><span>-R$ ${disc.toFixed(2).replace('.',',')}</span></div>`:''}
+      <div class="om-tot-row final"><span>Total</span><span>R$ ${total.toFixed(2).replace('.',',')}</span></div>
+    </div>
+  </div>`;
+}
+
+function renderStep(){
+  const sub=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  const del=sub>=50?0:5.9;
+  const disc=couponApplied?sub*0.1:0;
+  const total=sub+del-disc;
+  document.getElementById('modalHead').style.display='flex';
+  if(cStep===3){
+    document.getElementById('modalHead').style.display='none';
+    const orderId='TB'+Math.floor(Math.random()*9000+1000);
+    document.getElementById('modalBody').innerHTML=`
+      <div class="success-wrap">
+        <div class="success-lottie">🎉</div>
+        <h3>Pedido Confirmado!</h3>
+        <p>Seu pedido foi recebido e está sendo preparado com carinho.</p>
+        <div class="order-id">Pedido #${orderId}</div>
+        <div class="eta-chip">⏱️ Previsão de entrega: 30–45 minutos</div>
+        <div class="tracker">
+          <div class="tracker-title">Acompanhe em tempo real:</div>
+          <div class="track-row progress">
+            <div class="track-dot done"><div class="tdot">✓</div><div class="track-lbl">Recebido</div></div>
+            <div class="track-dot curr"><div class="tdot">👨‍🍳</div><div class="track-lbl">Preparando</div></div>
+            <div class="track-dot"><div class="tdot">🛵</div><div class="track-lbl">A caminho</div></div>
+            <div class="track-dot"><div class="tdot">🏠</div><div class="track-lbl">Entregue</div></div>
+          </div>
+        </div>
+        <button class="wpp-cta" onclick="window.open('https://wa.me/556100000000?text='+encodeURIComponent('Olá! Quero acompanhar o pedido #${orderId}'))">📲 Acompanhar via WhatsApp</button>
+        <button class="back-menu" onclick="closeCheckout();cart=[];couponApplied=false;updateCart()">← Voltar ao cardápio</button>
+      </div>
+    `;
+    return;
+  }
+  let body='';
+  if(cStep===1){
+    body=getStepperHTML()+`
+      <div class="fsection">
+        <h4>👤 Seus Dados</h4>
+        <div class="frow">
+          <div class="fgroup"><label>Nome completo</label><input type="text" id="fn" placeholder="Seu nome completo"></div>
+          <div class="fgroup"><label>Telefone / WhatsApp</label><input type="tel" id="fp" placeholder="(61) 99999-0000"></div>
+        </div>
+        <div class="fgroup"><label>E-mail</label><input type="email" id="fe" placeholder="seu@email.com"></div>
+      </div>
+      <div class="fsection">
+        <h4>📍 Endereço de Entrega</h4>
+        <div class="fgroup"><label>Endereço completo</label><input type="text" id="fa" placeholder="Rua, número"></div>
+        <div class="frow">
+          <div class="fgroup"><label>Bairro</label><input type="text" id="fb" placeholder="Bairro"></div>
+          <div class="fgroup"><label>CEP</label><input type="text" id="fc" placeholder="70000-000"></div>
+        </div>
+        <div class="fgroup"><label>Complemento (opcional)</label><input type="text" id="fco" placeholder="Apto, bloco, referência..."></div>
+        <div class="fgroup"><label>Observações para o entregador</label><textarea rows="2" placeholder="Ex: Portão azul, ligar ao chegar..."></textarea></div>
+      </div>
+      ${getSummaryHTML()}
+      <div class="modal-acts">
+        <button class="btn-back" onclick="closeCheckout()">Cancelar</button>
+        <button class="btn-next" onclick="cStep=2;renderStep()">Continuar para Pagamento →</button>
+      </div>
+    `;
+  } else if(cStep===2){
+    body=getStepperHTML()+`
+      <div class="fsection">
+        <h4>💳 Forma de Pagamento</h4>
+        <div class="pay-grid" id="payGrid">
+          <div class="pay-opt sel" onclick="selectPay(this,'credit')">
+            <div class="pay-icon-wrap">💳</div>
+            <div><div class="pay-lbl">Cartão Crédito</div><div class="pay-sub">Até 12x sem juros</div></div>
+          </div>
+          <div class="pay-opt" onclick="selectPay(this,'debit')">
+            <div class="pay-icon-wrap">🏦</div>
+            <div><div class="pay-lbl">Cartão Débito</div><div class="pay-sub">Débito à vista</div></div>
+          </div>
+          <div class="pay-opt" onclick="selectPay(this,'pix')">
+            <div class="pay-icon-wrap">📱</div>
+            <div><div class="pay-lbl">PIX</div><div class="pay-sub">Aprovação imediata</div></div>
+          </div>
+          <div class="pay-opt" onclick="selectPay(this,'cash')">
+            <div class="pay-icon-wrap">💵</div>
+            <div><div class="pay-lbl">Dinheiro</div><div class="pay-sub">Troco na entrega</div></div>
+          </div>
+        </div>
+        <div id="payFields" style="margin-top:1rem">
+          <div class="fgroup"><label>Número do Cartão</label><input type="text" placeholder="0000 0000 0000 0000" maxlength="19"></div>
+          <div class="frow">
+            <div class="fgroup"><label>Validade</label><input type="text" placeholder="MM/AA" maxlength="5"></div>
+            <div class="fgroup"><label>CVV</label><input type="text" placeholder="000" maxlength="3"></div>
+          </div>
+          <div class="fgroup"><label>Nome no Cartão</label><input type="text" placeholder="Nome como está no cartão"></div>
+        </div>
+      </div>
+      ${getSummaryHTML()}
+      <div class="modal-acts">
+        <button class="btn-back" onclick="cStep=1;renderStep()">← Voltar</button>
+        <button class="btn-next" onclick="confirmOrder()">Confirmar Pedido R$ ${total.toFixed(2).replace('.',',')} →</button>
+      </div>
+    `;
+  }
+  document.getElementById('modalBody').innerHTML=body;
+}
+
+function selectPay(el,type){
+  document.querySelectorAll('.pay-opt').forEach(o=>o.classList.remove('sel'));
+  el.classList.add('sel');
+  const pf=document.getElementById('payFields');
+  if(type==='pix') pf.innerHTML=`<div style="text-align:center;padding:1.5rem;background:var(--cream);border-radius:var(--radius)"><div style="font-size:3rem;margin-bottom:.5rem">📱</div><div style="font-weight:800;font-size:1rem;margin-bottom:4px">Chave PIX: tastybox@delivery.com</div><div style="font-size:.82rem;color:var(--muted)">Após confirmar, você receberá o QR Code via WhatsApp</div></div>`;
+  else if(type==='cash') pf.innerHTML=`<div class="fgroup"><label>Precisa de troco para quanto?</label><input type="text" placeholder="Ex: R$ 100,00"></div>`;
+  else pf.innerHTML=`<div class="fgroup"><label>Número do Cartão</label><input type="text" placeholder="0000 0000 0000 0000" maxlength="19"></div><div class="frow"><div class="fgroup"><label>Validade</label><input type="text" placeholder="MM/AA"></div><div class="fgroup"><label>CVV</label><input type="text" placeholder="000"></div></div><div class="fgroup"><label>Nome no Cartão</label><input type="text" placeholder="Nome como está no cartão"></div>`;
+}
+
+function confirmOrder(){cStep=3;cart=[];couponApplied=false;updateCart();renderStep()}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('on');
+  clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2500);
+}
+
+// INIT
+applyFilters();
+</script>
+</body>
+</html>
